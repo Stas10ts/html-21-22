@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: #f3efe6;
+  color: #2a2a2a;
+  line-height: 1.5;
+}
+
+/* Шапка */
+.site-header {
+  background: #1f3a3d;
+  color: #f3efe6;
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.library-name {
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+.page-title {
+  font-size: 2.4rem;
+  margin-bottom: 32px;
+}
+
+/* Сетка: 3 колонки и одинаковые промежутки */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Карточки */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #fffdf8;
+  border: 1px solid #d9d2c0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.card-author {
+  color: #666;
+  margin-bottom: 16px;
+}
+
+/* Цветные заглушки вместо обложек */
+.cover {
+  height: 160px;
+  position: relative;
+}
+
+.cover--teal  { background: #2f6f6d; }
+.cover--rust  { background: #a4472d; }
+.cover--olive { background: #6b7a3a; }
+.cover--plum  { background: #6a3a5c; }
+.cover--navy  { background: #2c3e66; }
+.cover--gold  { background: #c49a2c; }
+
+/* Кнопка */
+.btn {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 10px 20px;
+  font: inherit;
+  color: #fff;
+  background: #1f3a3d;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #2f6f6d;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #c49a2c;
+  outline-offset: 2px;
+}
+
+/* Книга недели: ширина в две колонки */
+.card--featured {
+  grid-column: span 2;
+  border: 2px solid #1f3a3d;
+}
+
+.card--featured .cover {
+  height: 220px;
+}
+
+.card--featured .card-title {
+  font-size: 1.7rem;
+}
+
+.badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  background: #c49a2c;
+  color: #1f1f1f;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+/* Адаптив */
+@media (max-width: 800px) {
+  .catalog {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+  .card--featured {
+    grid-column: span 1;
+  }
+}
